@@ -211,8 +211,71 @@ docker import ${container name}
 - save, loadもある
 
 
+## Dockerfileの作成
+### FROM命令
+DockerコンテナをどのDockerイメージから生成するか
+```
+ex. FROM centos:centos7
+```
+### MAINTAINER命令
+Dockerファイルの作者
+```
+ex. MAINTAINER [Dockerfile作者]
+```
 
+## Dockerfileからのイメージ生成
+```
+docker build -t [image name][: tag] [Dockerfile dir]
 
+ex.
+touch Dockerfile
+echo 'FROM centos:centos7' > Dockerfile
+docker build -t sample:1.0 ./
+```
+### ファイル名を指定したbuild
+```
+docker build -t sample:1.0 -f Dockerfile.base ./
+```
+- この場合は、Docker Hubでのイメージの自動生成機能が使えないので注意
+
+### 標準入力からのbuild
+```
+docker build - < Dockerfile
+docker build - < Dockerfile.tar.gz
+```
+- --no-cache: ビルド時にキャッシュを使いたくない場合に付ける
+
+## コマンド/デーモンの実行
+### RUN
+/bin/shでの実行
+```
+RUN ${commmand}
+```
+/bin/sh以外での実行
+```
+RUN [${command}]
+ex. RUN ["/bin/bash", "-c", "yum -y install httpd"]
+```
+
+## 履歴の確認
+```
+docker history ${image name}
+```
+
+## 実行時の命令
+### ENTRYPOINT命令/CMD命令
+docker run時の動作が違う<br>
+- CMD命令: docker runコマンドの実行時引数に何か指定すると、そっちを優先する。
+  ->インフラ設計者の意図しないコマンドが実行される可能性がある
+
+## 実行後の命令
+ONBUILD命令
+
+## 環境/ネットワークの設定
+```
+ENV [キー名] [値]\
+ENV [キー名]=[値]
+```
 
 
 
