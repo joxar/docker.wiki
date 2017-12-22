@@ -166,6 +166,53 @@ docker attach test
 - コンテナごと終了: [Ctrl] + [c]
 - コンテナ残しで終了: [Ctrl] + [q]
 
+## 稼働コンテナ内でプロセス実行
+```
+docker exec [option] ${container} ${command} [args]
+ex. docker exec -it test-container /bin/ping localhost
+```
+
+## 稼働コンテナのポート確認
+```
+docker port ${container}
+```
+
+## コンテナの名前変更
+```
+docker rename ${old name} ${new name}
+```
+
+## ホスト-コンテナ間のファイルコピー
+```
+docker cp ${container}:${dir} ${host dir}
+ex. docker cp test:/etc/passwd /tmp/etc
+docker cp ${host dir} ${container}:${dir}
+```
+
+### コンテナがイメージから生成された時からの差分確認
+```
+docker diff ${container}
+```
+
+## コンテナからイメージ作成
+```
+docker commit -a "joxar" ${container name} ${tag}
+```
+- -a: author
+
+## コンテナをtarファイル出力
+```
+docker export ${container name} > file.tar
+```
+## tarファイルからインポート
+```
+docker import ${container name}
+```
+- save, loadもある
+
+
+
+
 
 
 
