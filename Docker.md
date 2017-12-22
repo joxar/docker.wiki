@@ -21,6 +21,7 @@ ex. docker image centos:7
 ## 取得したイメージの一覧
 ```
 docker images [option] [repo name]
+```
 - --digests: Dockerレジストリにアップされたイメージに割り当てられるID（ダイジェスト）が確認できる。
 
 ### なりすまし&改ざんの対策
